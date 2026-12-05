@@ -61,3 +61,6 @@ htmlcov/
 *.log
 *.tmp
 *.bak
+
+# Generated HTML review reports
+outputs/reports/
