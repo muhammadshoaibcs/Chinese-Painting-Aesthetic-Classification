@@ -1,0 +1,62 @@
+{
+    "dataset": "CUC-2019",
+    "expected_images": 497,
+    "total_images": 497,
+    "valid_images": 497,
+    "invalid_images": 0,
+    "duplicate_files": 2,
+    "duplicate_groups": 1,
+    "cross_class_duplicate_groups": 0,
+    "class_distribution": {
+        "Majestic": {
+            "expected": 111,
+            "actual": 111,
+            "match": true
+        },
+        "Tranquil": {
+            "expected": 53,
+            "actual": 53,
+            "match": true
+        },
+        "Vibrant": {
+            "expected": 187,
+            "actual": 187,
+            "match": true
+        },
+        "Elegant": {
+            "expected": 103,
+            "actual": 103,
+            "match": true
+        },
+        "Desolate": {
+            "expected": 43,
+            "actual": 43,
+            "match": true
+        }
+    },
+    "color_modes": {
+        "RGB": 497
+    },
+    "original_metadata": {
+        "status": "loaded",
+        "encoding": "gb18030",
+        "rows": 511,
+        "columns": [
+            "文件名",
+            "作品名称",
+            "作者",
+            "美感类型",
+            "优势度评分",
+            "愉悦度评分",
+            "唤醒度评分"
+        ]
+    },
+    "image_dimensions": {
+        "minimum_width": 154,
+        "maximum_width": 3000,
+        "mean_width": 589.67,
+        "minimum_height": 177,
+        "maximum_height": 3100,
+        "mean_height": 839.29
+    }
+}

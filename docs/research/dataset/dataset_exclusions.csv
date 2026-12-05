@@ -1,0 +1,4 @@
+﻿pair_id,retained_filename,excluded_filename,retained_path,excluded_path,class_name,exclusion_reason,phash_distance,dhash_distance,review_notes
+P01,3.4_s25.jpg,4_s10.jpg,datasets/raw/CUC-2019/4-雅致美/3.4_s25.jpg,datasets/raw/CUC-2019/4-雅致美/4_s10.jpg,Elegant,exact_duplicate_same_class,0,0,
+P02,3.65_s71.jpg,4.95_s87.jpg,datasets/raw/CUC-2019/3-生机美/3.65_s71.jpg,datasets/raw/CUC-2019/3-生机美/4.95_s87.jpg,Vibrant,confirmed_near_duplicate_same_class,0,3,
+P03,3.4_s149o.jpg,4.25_s18.jpg,datasets/raw/CUC-2019/3-生机美/3.4_s149o.jpg,datasets/raw/CUC-2019/3-生机美/4.25_s18.jpg,Vibrant,confirmed_near_duplicate_same_class,6,16,Same Painting but different contrast levels.

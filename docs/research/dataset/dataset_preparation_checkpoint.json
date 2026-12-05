@@ -1,0 +1,31 @@
+{
+    "project": "Chinese Painting Aesthetic Classification",
+    "phase": "02",
+    "phase_name": "Dataset Preparation",
+    "status": "frozen",
+    "dataset": "CUC-2019",
+    "dataset_revision": "8b8fb208f9417f78dcf833a363ee0dc1de443f55",
+    "raw_repository_clean": true,
+    "original_images": 497,
+    "excluded_duplicates": 3,
+    "experimental_images": 494,
+    "training_images": 395,
+    "testing_images": 99,
+    "random_state": 42,
+    "cv_folds": 5,
+    "known_duplicate_leakage": 0,
+    "class_distribution": {
+        "Vibrant": 185,
+        "Majestic": 111,
+        "Elegant": 102,
+        "Tranquil": 53,
+        "Desolate": 43
+    },
+    "verified_manifest_hashes": {
+        "dataset_manifest_sha256": "6d622e262728566aae5209ea744ce01d383f5e1e73a4b99fba5ad6ca7fe5516d",
+        "train_manifest_sha256": "33ff463cdbf8259184ca1127376078469579f8c69b395abeb6d8b6f5dbbbb23c",
+        "test_manifest_sha256": "87be54bed3365e580ced4f965d3c55bcd4aee5751da96ac14fe1de552f183203",
+        "split_manifest_sha256": "164144b37ff1088686016df5ef5a2c88b0ae72becdb9428da2267db3537e47fe"
+    },
+    "manual_review_sha256": "42f1ffa08433dc3238c48370338d2f9048483bbf5f3438d1e6ee891da6909709"
+}

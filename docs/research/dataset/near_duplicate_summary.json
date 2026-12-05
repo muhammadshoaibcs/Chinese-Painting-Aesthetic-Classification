@@ -1,0 +1,11 @@
+{
+    "total_images": 497,
+    "total_comparisons": 123256,
+    "strong_threshold": 5,
+    "possible_threshold": 10,
+    "total_candidate_pairs": 5,
+    "exact_duplicate_pairs": 1,
+    "strong_candidate_pairs": 1,
+    "possible_candidate_pairs": 3,
+    "cross_class_candidate_pairs": 1
+}

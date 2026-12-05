@@ -1,0 +1,72 @@
+[
+    {
+        "pair_id": "P01",
+        "image_1": "3.4_s25.jpg",
+        "image_2": "4_s10.jpg",
+        "path_1": "datasets/raw/CUC-2019/4-雅致美/3.4_s25.jpg",
+        "path_2": "datasets/raw/CUC-2019/4-雅致美/4_s10.jpg",
+        "class_1": "Elegant",
+        "class_2": "Elegant",
+        "phash_distance": 0,
+        "dhash_distance": 0,
+        "similarity_type": "exact_duplicate",
+        "review_status": "same_painting",
+        "review_notes": ""
+    },
+    {
+        "pair_id": "P02",
+        "image_1": "3.65_s71.jpg",
+        "image_2": "4.95_s87.jpg",
+        "path_1": "datasets/raw/CUC-2019/3-生机美/3.65_s71.jpg",
+        "path_2": "datasets/raw/CUC-2019/3-生机美/4.95_s87.jpg",
+        "class_1": "Vibrant",
+        "class_2": "Vibrant",
+        "phash_distance": 0,
+        "dhash_distance": 3,
+        "similarity_type": "strong_candidate",
+        "review_status": "same_painting",
+        "review_notes": ""
+    },
+    {
+        "pair_id": "P03",
+        "image_1": "3.4_s149o.jpg",
+        "image_2": "4.25_s18.jpg",
+        "path_1": "datasets/raw/CUC-2019/3-生机美/3.4_s149o.jpg",
+        "path_2": "datasets/raw/CUC-2019/3-生机美/4.25_s18.jpg",
+        "class_1": "Vibrant",
+        "class_2": "Vibrant",
+        "phash_distance": 6,
+        "dhash_distance": 16,
+        "similarity_type": "possible_candidate",
+        "review_status": "same_painting",
+        "review_notes": "Same Painting but different contrast levels."
+    },
+    {
+        "pair_id": "P04",
+        "image_1": "3.6_s155o.jpg",
+        "image_2": "2.2_s152n.jpg",
+        "path_1": "datasets/raw/CUC-2019/2-清幽美/3.6_s155o.jpg",
+        "path_2": "datasets/raw/CUC-2019/4-雅致美/2.2_s152n.jpg",
+        "class_1": "Tranquil",
+        "class_2": "Elegant",
+        "phash_distance": 10,
+        "dhash_distance": 31,
+        "similarity_type": "possible_candidate",
+        "review_status": "different_painting",
+        "review_notes": ""
+    },
+    {
+        "pair_id": "P05",
+        "image_1": "4.35_s210.jpg",
+        "image_2": "5_s140.jpg",
+        "path_1": "datasets/raw/CUC-2019/4-雅致美/4.35_s210.jpg",
+        "path_2": "datasets/raw/CUC-2019/4-雅致美/5_s140.jpg",
+        "class_1": "Elegant",
+        "class_2": "Elegant",
+        "phash_distance": 30,
+        "dhash_distance": 10,
+        "similarity_type": "possible_candidate",
+        "review_status": "different_painting",
+        "review_notes": ""
+    }
+]

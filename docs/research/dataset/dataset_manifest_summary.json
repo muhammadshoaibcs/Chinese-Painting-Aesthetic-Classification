@@ -1,0 +1,23 @@
+{
+    "dataset": "CUC-2019",
+    "original_metadata_records": 511,
+    "original_images": 497,
+    "reviewed_candidate_pairs": 5,
+    "excluded_exact_duplicates": 1,
+    "excluded_near_duplicates": 2,
+    "total_excluded_images": 3,
+    "experimental_images": 494,
+    "unique_sha256_hashes": 494,
+    "class_distribution": {
+        "Vibrant": 185,
+        "Majestic": 111,
+        "Elegant": 102,
+        "Tranquil": 53,
+        "Desolate": 43
+    },
+    "retention_percentage": 99.3964,
+    "selection_policy": "lexicographical_filename",
+    "original_images_deleted": 0,
+    "manifest_sha256": "6d622e262728566aae5209ea744ce01d383f5e1e73a4b99fba5ad6ca7fe5516d",
+    "review_sha256": "42f1ffa08433dc3238c48370338d2f9048483bbf5f3438d1e6ee891da6909709"
+}

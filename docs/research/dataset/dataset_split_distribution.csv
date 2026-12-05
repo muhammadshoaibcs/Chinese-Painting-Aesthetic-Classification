@@ -1,0 +1,6 @@
+class_name,total,train,test,train_percentage,test_percentage
+Majestic,111,89,22,80.18,19.82
+Tranquil,53,42,11,79.25,20.75
+Vibrant,185,148,37,80.0,20.0
+Elegant,102,82,20,80.39,19.61
+Desolate,43,34,9,79.07,20.93
