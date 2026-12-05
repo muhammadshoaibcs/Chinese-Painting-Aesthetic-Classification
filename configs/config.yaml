@@ -14,11 +14,42 @@ paths:
   metrics: "outputs/metrics"
   classified: "outputs/classified"
 
+# Final preprocessing configuration: PRE-03
 preprocessing:
-  image_width: 256
-  image_height: 256
-  color_mode: "RGB"
 
+  # Selected through resolution sensitivity analysis
+  target_width: 512
+  target_height: 512
+
+  # Preserve original painting proportions
+  preserve_aspect_ratio: true
+
+  # Interpolation methods
+  downsampling_interpolation: INTER_AREA
+  upsampling_interpolation: INTER_LINEAR
+
+  # Centered padding
+  padding_mode: constant
+  padding_value: 0
+  padding_position: center
+
+  # Mask-aware feature extraction
+  generate_mask: true
+
+  # Required color representations
+  color_spaces:
+    - RGB
+    - HSV
+    - GRAYSCALE
+
+  # Preserve original aesthetic characteristics
+  histogram_equalization: false
+  contrast_enhancement: false
+  noise_removal: false
+
+  # Lossless output
+  output_format: png
+  
 dataset:
   test_size: 0.20
 
