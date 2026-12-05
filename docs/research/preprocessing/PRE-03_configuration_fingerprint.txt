@@ -1,0 +1,27 @@
+PROJECT: Chinese Painting Aesthetic Classification
+
+EXPERIMENT: PRE-03 Final Preprocessing Configuration
+
+CONFIGURATION FILE:
+configs/config.yaml
+
+SELECTED IMAGE RESOLUTION:
+512 x 512 pixels
+
+CONFIGURATION SHA256:
+82f6ae1b0e13b05d4f85037a361c68406ddb248ce989371ae0bd28aed348550c
+
+EXPERIMENTAL BASIS:
+Resolution sensitivity experiment using 25 training paintings.
+
+VALIDATION:
+19/19 automated preprocessing tests passed.
+
+CONFIGURATION STATUS:
+Validated production configuration.
+
+PURPOSE:
+This fingerprint identifies the exact preprocessing configuration used for the full CUC-2019 dataset preprocessing experiment.
+
+NOTE:
+If configs/config.yaml changes, regenerate the SHA256 fingerprint and preserve the previous experimental record.
