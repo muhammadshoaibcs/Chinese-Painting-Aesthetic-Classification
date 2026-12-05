@@ -1,0 +1,63 @@
+# ============================================================
+# Chinese Painting Aesthetic Classification
+# Git Ignore Configuration
+# ============================================================
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Python virtual environments
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Conda environment directories
+.conda/
+
+# macOS system files
+.DS_Store
+._*
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Original and processed painting datasets
+# Keep folder placeholders, but not actual dataset files.
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+
+# Trained machine learning models
+models/*
+!models/.gitkeep
+
+# Generated figures, evaluation metrics, and classified images
+outputs/figures/*
+!outputs/figures/.gitkeep
+outputs/metrics/*
+!outputs/metrics/.gitkeep
+outputs/classified/*
+!outputs/classified/.gitkeep
+
+# Machine learning model files
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+
+# Test and coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files and logs
+*.log
+*.tmp
+*.bak

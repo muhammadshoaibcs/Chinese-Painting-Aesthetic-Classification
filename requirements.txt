@@ -1,0 +1,30 @@
+# Chinese Painting Aesthetic Classification
+# Python 3.11.13
+# macOS Catalina 10.15 - Intel CPU
+
+# Numerical and scientific computing
+numpy==1.26.4
+scipy==1.11.4
+
+# Digital image processing
+opencv-python-headless==4.6.0.66
+scikit-image==0.22.0
+Pillow==10.4.0
+
+# Machine learning
+scikit-learn==1.4.2
+joblib==1.4.2
+
+# Data management
+pandas==2.1.4
+
+# Visualization
+matplotlib==3.8.4
+seaborn==0.13.2
+
+# Configuration management
+PyYAML==6.0.4
+
+# Testing and utilities
+pytest==8.3.5
+tqdm==4.67.1

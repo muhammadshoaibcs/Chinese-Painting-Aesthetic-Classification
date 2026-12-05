@@ -1,0 +1,35 @@
+# Chinese Painting Aesthetic Classification
+# Central project configuration
+
+project:
+  name: "Chinese Painting Aesthetic Classification"
+  version: "0.1.0"
+  random_seed: 42
+
+paths:
+  raw_data: "datasets/raw"
+  processed_data: "datasets/processed"
+  models: "models"
+  figures: "outputs/figures"
+  metrics: "outputs/metrics"
+  classified: "outputs/classified"
+
+preprocessing:
+  image_width: 256
+  image_height: 256
+  color_mode: "RGB"
+
+dataset:
+  test_size: 0.20
+
+training:
+  cross_validation_folds: 5
+  random_state: 42
+
+application:
+  save_classified_images: true
+  supported_formats:
+    - jpg
+    - jpeg
+    - png
+    - bmp
