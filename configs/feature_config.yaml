@@ -1,0 +1,92 @@
+
+# Chinese Painting Aesthetic Classification
+# Phase 04: Feature Extraction Configuration
+
+experiment:
+  name: "Feature Extraction and Representation Design"
+  version: "0.1.0"
+  random_seed: 42
+  dataset: "CUC-2019"
+
+input:
+  training_metadata: "datasets/processed/metadata/train_preprocessing_metadata.csv"
+  testing_metadata: "datasets/processed/metadata/test_preprocessing_metadata.csv"
+  image_resolution: 512
+  use_valid_pixel_mask: true
+
+features:
+
+  color:
+    enabled: true
+    rgb_histogram:
+      bins: 16
+    hsv_histogram:
+      hue_bins: 18
+      saturation_bins: 8
+      value_bins: 8
+    color_moments:
+      statistics:
+        - mean
+        - std
+        - skewness
+
+  texture:
+    enabled: true
+    glcm:
+      distances: [1, 2, 4]
+      angles: [0, 0.785398, 1.570796, 2.356194]
+      properties:
+        - contrast
+        - dissimilarity
+        - homogeneity
+        - energy
+        - correlation
+    lbp:
+      method: "uniform"
+      radius: 1
+      points: 8
+      bins: 10
+
+  structural:
+    enabled: true
+    hog:
+      orientations: 9
+      pixels_per_cell: [16, 16]
+      cells_per_block: [2, 2]
+    edge_density: true
+    gradient_statistics: true
+
+  composition:
+    enabled: true
+    spatial_grid: [4, 4]
+    regional_color_statistics: true
+    regional_brightness_statistics: true
+    edge_density: true
+    valid_pixel_ratio: true
+
+experiments:
+  configurations:
+    - F01
+    - F02
+    - F03
+    - F04
+    - F05
+    - F06
+    - F07
+
+  cross_validation:
+    enabled: true
+    folds: 5
+    stratified: true
+    shuffle: true
+    random_state: 42
+
+  testing:
+    use_testing_partition: false
+
+output:
+  directory: "outputs/features"
+  save_individual_features: true
+  save_combined_features: true
+  save_feature_metadata: true
+  save_configuration_hash: true

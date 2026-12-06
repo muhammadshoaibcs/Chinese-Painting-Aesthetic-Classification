@@ -1,0 +1,78 @@
+============================================================
+CHINESE PAINTING AESTHETIC CLASSIFICATION
+PHASE 04 - F04 COMPOSITION FEATURE EXTRACTION
+SHA256 INTEGRITY RECORD
+============================================================
+
+Experiment: F04
+Feature Family: Composition
+Dataset: CUC-2019
+Partition: Training
+Expected Samples: 395
+Features Per Image: 160
+Total Feature Matrix Columns: 166
+Extraction Status: COMPLETED
+Successful Images: 395
+Failed Images: 0
+
+------------------------------------------------------------
+CONFIGURATION FINGERPRINT
+------------------------------------------------------------
+
+Feature Configuration:
+configs/feature_config.yaml
+
+SHA256:
+38f2545807e9a74b6688d8bb9bf808b4ce17566e835c8f7804cf9d519ea48f02
+
+------------------------------------------------------------
+SOURCE METADATA FINGERPRINT
+------------------------------------------------------------
+
+Training Preprocessing Metadata:
+datasets/processed/metadata/train_preprocessing_metadata.csv
+
+SHA256:
+9deda78c9501bdd4a7d4a60cfcf9ced3726867a3e2e823d40a398f4517d5f1f3
+
+------------------------------------------------------------
+FEATURE MATRIX FINGERPRINT
+------------------------------------------------------------
+
+File:
+outputs/features/composition/train_composition_features.csv
+
+SHA256:
+badae8b410e411c275075a7451acffbac3f15d9254e375e472071ca52adb6ce5
+
+------------------------------------------------------------
+FEATURE SCHEMA FINGERPRINT
+------------------------------------------------------------
+
+File:
+outputs/features/composition/train_composition_feature_schema.json
+
+SHA256:
+c7d61b630e56ba157d7f50b944b0c358a41341f6086fb905b8c527a1c6d74097
+
+------------------------------------------------------------
+FEATURE BREAKDOWN
+------------------------------------------------------------
+
+Regional RGB Statistics: 96
+Regional Brightness Statistics: 32
+Regional Edge Density: 16
+Regional Valid-Pixel Ratio: 16
+
+Total Features: 160
+
+------------------------------------------------------------
+PERFORMANCE
+------------------------------------------------------------
+
+Mean Extraction Time: 55.913159 ms
+Total Execution Time: 22.194720 seconds
+
+============================================================
+END OF F04 INTEGRITY RECORD
+============================================================

@@ -64,3 +64,6 @@ htmlcov/
 
 # Generated HTML review reports
 outputs/reports/
+# Generated feature extraction outputs
+outputs/features/*
+!outputs/features/.gitkeep
