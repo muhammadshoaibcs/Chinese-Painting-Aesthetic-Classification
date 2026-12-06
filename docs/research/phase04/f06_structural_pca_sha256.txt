@@ -1,0 +1,93 @@
+
+============================================================
+CHINESE PAINTING AESTHETIC CLASSIFICATION
+PHASE 04 - F06 STRUCTURAL PCA
+SHA256 INTEGRITY RECORD
+============================================================
+
+Experiment: F06
+Feature Family: Structural
+Dataset: CUC-2019
+Partition: Training
+Expected Samples: 395
+
+------------------------------------------------------------
+DIMENSIONALITY REDUCTION
+------------------------------------------------------------
+
+Original HOG Features: 34596
+PCA Components: 100
+Retained Edge Density: 1
+Retained Gradient Features: 13
+Total Reduced Features: 114
+
+Original Matrix: 395 x 34616
+Reduced Matrix: 395 x 120
+
+Explained Variance Ratio: 0.7456873165276172
+Explained Variance Percentage: 74.5687%
+
+Extraction Status: COMPLETED
+Integrity Audit: PASSED
+Test Partition Accessed: NO
+
+------------------------------------------------------------
+CONFIGURATION FINGERPRINT
+------------------------------------------------------------
+
+File:
+configs/feature_config.yaml
+
+SHA256:
+38f2545807e9a74b6688d8bb9bf808b4ce17566e835c8f7804cf9d519ea48f02
+
+------------------------------------------------------------
+SOURCE FEATURE MATRIX FINGERPRINT
+------------------------------------------------------------
+
+File:
+outputs/features/structural/train_structural_features.csv
+
+SHA256:
+405c5dd96e014f5059bd5acdb3516ab132a21f168876da0b3990668d30af0535
+
+------------------------------------------------------------
+REDUCED FEATURE MATRIX FINGERPRINT
+------------------------------------------------------------
+
+File:
+outputs/features/structural_reduced/train_structural_reduced_features.csv
+
+SHA256:
+3829a87f91fca21043e7dd5d10325b4bc114a811fb3246ef0d5385c32acaef09
+
+------------------------------------------------------------
+FEATURE SCHEMA FINGERPRINT
+------------------------------------------------------------
+
+File:
+outputs/features/structural_reduced/train_structural_reduced_feature_schema.json
+
+SHA256:
+9a3c6bc10688efbcb2c69cdbd7396d5aa6a26ed365f0fe7865364b5d5b6b08c9
+
+------------------------------------------------------------
+PCA SUMMARY FINGERPRINT
+------------------------------------------------------------
+
+File:
+outputs/metrics/structural_pca_summary.json
+
+SHA256:
+1fe7306c21b784a343bb4ef08a32f2f7746798467ab91e58136c1148c2c96608
+
+------------------------------------------------------------
+PERFORMANCE
+------------------------------------------------------------
+
+PCA Execution Time: 2.14 seconds
+Total Execution Time: 20.80 seconds
+
+============================================================
+END OF F06 INTEGRITY RECORD
+============================================================
