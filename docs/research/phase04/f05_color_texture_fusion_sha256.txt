@@ -1,0 +1,146 @@
+
+============================================================
+CHINESE PAINTING AESTHETIC CLASSIFICATION
+PHASE 04 - F05 COLOR-TEXTURE FEATURE FUSION
+SHA256 INTEGRITY RECORD
+============================================================
+
+Experiment: F05
+Experiment Name: Color-Texture Feature Fusion
+Dataset: CUC-2019
+Partition: Training
+
+Expected Samples: 395
+Successful Samples: 395
+Failed Samples: 0
+
+Extraction Status: COMPLETED
+
+------------------------------------------------------------
+FEATURE FUSION CONFIGURATION
+------------------------------------------------------------
+
+Source Feature Family 01:
+Color Features (F01)
+
+Number of Color Features:
+91
+
+Source Feature Family 02:
+Texture Features (F02)
+
+Number of Texture Features:
+70
+
+Total Fused Numerical Features:
+161
+
+Metadata Columns:
+6
+
+Total Feature Matrix Columns:
+167
+
+Fusion Method:
+Horizontal Concatenation
+
+Feature Scaling:
+Deferred to Training Cross-Validation Pipeline
+
+------------------------------------------------------------
+CONFIGURATION FINGERPRINT
+------------------------------------------------------------
+
+File:
+configs/feature_config.yaml
+
+SHA256:
+38f2545807e9a74b6688d8bb9bf808b4ce17566e835c8f7804cf9d519ea48f02
+
+------------------------------------------------------------
+SOURCE METADATA FINGERPRINT
+------------------------------------------------------------
+
+File:
+datasets/processed/metadata/train_preprocessing_metadata.csv
+
+SHA256:
+9deda78c9501bdd4a7d4a60cfcf9ced3726867a3e2e823d40a398f4517d5f1f3
+
+------------------------------------------------------------
+F01 COLOR FEATURE INPUT
+------------------------------------------------------------
+
+File:
+outputs/features/color/train_color_features.csv
+
+SHA256:
+b052db28721c85bc525610510d40d31a90dc80710a33f0cd1bbf70d8114c4f1c
+
+------------------------------------------------------------
+F02 TEXTURE FEATURE INPUT
+------------------------------------------------------------
+
+File:
+outputs/features/texture/train_texture_features.csv
+
+SHA256:
+faafa05c9ff8ad4a1f2b0de6737548a3e8a52a3a4a8e237b3a64194550768612
+
+------------------------------------------------------------
+FUSED FEATURE MATRIX FINGERPRINT
+------------------------------------------------------------
+
+File:
+outputs/features/fusion/train_color_texture_features.csv
+
+SHA256:
+f1f22a7145eeac460ccd5c909c4ce38abe2b2f074cf26976df43633bfc8c6122
+
+------------------------------------------------------------
+FEATURE SCHEMA FINGERPRINT
+------------------------------------------------------------
+
+File:
+outputs/features/fusion/train_color_texture_feature_schema.json
+
+SHA256:
+636d6bb1d2be96dd5409363b260a313a569d0460b6ffa824d7c01aba50ab4aff
+
+------------------------------------------------------------
+CLASS DISTRIBUTION
+------------------------------------------------------------
+
+Majestic: 89
+Tranquil: 42
+Vibrant: 148
+Elegant: 82
+Desolate: 34
+
+Total: 395
+
+------------------------------------------------------------
+VALIDATION RESULTS
+------------------------------------------------------------
+
+Sample Identity Alignment: PASSED
+Filename Alignment: PASSED
+Class Label Alignment: PASSED
+Original SHA256 References: PASSED
+Training Partition Verification: PASSED
+Duplicate Sample IDs: NONE
+Missing Values: 0
+Non-Finite Numerical Values: 0
+
+Feature Matrix Dimensions:
+395 x 167
+
+Numerical Feature Dimensions:
+395 x 161
+
+Held-Out Test Dataset Accessed:
+NO
+
+============================================================
+END OF F05 INTEGRITY RECORD
+============================================================
