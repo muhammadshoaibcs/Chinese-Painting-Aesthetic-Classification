@@ -136,80 +136,70 @@ body {
 ================================================== */
 
 .art-brand {
-
     display: flex;
-
+    flex-direction: row;
     align-items: center;
-
-    gap: 12px;
-
+    gap: 20px;
+    flex-shrink: 0;
 }
-
 
 .art-mark {
-
     width: 49px;
-
     height: 49px;
+    min-width: 49px;
+    flex: 0 0 49px;
 
-    border: 1px solid rgba(0, 110, 79, 0.25);
-
+    border: 2px solid #006E4F;
     border-radius: 50%;
-
-    background: var(--jade-light);
-
-    color: var(--nfu-green);
+    background-color: #E7F0E9;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
-    flex-shrink: 0;
-
+    box-sizing: border-box;
+    padding: 0;
+    overflow: hidden;
+    outline: none;
+    box-shadow: none;
 }
 
+.inksense-logo {
+    display: block;
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    object-fit: contain;
 
-.art-mark svg {
-
-    width: 39px;
-
-    height: 39px;
-
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    background: transparent;
+    mix-blend-mode: multiply;
 }
-
 
 .art-brand-text {
-
     display: flex;
-
     flex-direction: column;
-
-    gap: 4px;
-
+    justify-content: center;
+    margin-left: 16px;
+    min-width: 0;
 }
-
 
 .art-brand-text strong {
-
+    display: block;
     color: var(--nfu-green);
-
-    font-size: 12px;
-
-    letter-spacing: 1.5px;
-
+    font-size: 14px;
+    letter-spacing: 1.2px;
+    line-height: 1.4;
 }
-
 
 .art-brand-text small {
-
+    display: block;
     color: var(--muted);
-
     font-size: 10px;
-
+    line-height: 1.4;
 }
-
 
 /* ==================================================
    SECTION 05: PROJECT TITLE
@@ -264,58 +254,41 @@ body {
 
 
 .section-heading {
-
-    display: flex;
-
-    align-items: flex-start;
-
-    gap: 14px;
-
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    align-items: start;
+    column-gap: 16px;
     margin-bottom: 25px;
-
 }
 
-
 .section-number {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     background: var(--jade-light);
-
     color: var(--nfu-green);
 
-    padding: 9px 11px;
-
-    border-radius: 8px;
-
-    font-size: 12px;
-
+    border-radius: 10px;
+    font-size: 13px;
     font-weight: 700;
 
     flex-shrink: 0;
-
+    padding: 0;
 }
-
 
 .section-heading h4 {
-
-    font-size: 18px;
-
-    font-weight: 700;
-
-    margin-bottom: 5px;
-
-    color: var(--ink);
-
+    margin: 0 0 5px 0;
+    line-height: 1.35;
 }
 
-
 .section-heading p {
-
-    color: var(--muted);
-
-    font-size: 13px;
-
     margin: 0;
-
+    line-height: 1.5;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 
@@ -724,9 +697,13 @@ body {
 
     position: relative;
 
-    height: 190px;
+    height: 200px;
+
+    min-height: 150px;
 
     width: 100%;
+
+    margin-top: 15px;
 
 }
 
@@ -1213,6 +1190,18 @@ body {
     }
 
 
+    .art-brand {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .inksense-logo {
+        width: 27px;
+        height: 27px;
+        flex-basis: 27px;
+    }
+
     .hero-section h1 {
 
         font-size: 34px;
@@ -1283,22 +1272,10 @@ body {
     }
 
 
-    .art-mark {
-
-        width: 40px;
-
-        height: 40px;
-
-    }
 
 
-    .art-mark svg {
 
-        width: 32px;
 
-        height: 32px;
-
-    }
 
 
     .hero-section h1 {

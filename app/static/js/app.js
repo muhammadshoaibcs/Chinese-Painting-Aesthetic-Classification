@@ -224,8 +224,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const canvas = document.getElementById(
         "probabilityChart"
     );
+console.log("========== CHART DIAGNOSTICS ==========");
 
+console.log("Chart.js available:", typeof window.Chart);
 
+console.log("Probability data:", probabilities);
+
+console.log("Canvas element:", canvas);
+
+console.log(
+    "Canvas parent dimensions:",
+    canvas?.parentElement?.getBoundingClientRect()
+);
+
+console.log("=======================================");
+console.log("Chart.js:", typeof Chart);
+console.log("Probabilities:", probabilities);
+console.log("Canvas:", canvas);
     if (
         probabilities &&
         canvas &&
@@ -250,24 +265,27 @@ document.addEventListener("DOMContentLoaded", function () {
                         item => item.value
                     ),
 
-                    backgroundColor: [
+                    backgroundColor: probabilities.map(item => {
 
-                        "#006E4F",
+                        const colors = {
+                            "Desolate": "#006E4F",
+                            "Elegant": "#3EB134",
+                            "Majestic": "#8AAE91",
+                            "Tranquil": "#547C69",
+                            "Vibrant": "#A1B5A4"
+                        };
 
-                        "#3EB134",
+                        return colors[item.name] || "#006E4F";
 
-                        "#8AAE91",
+                    }),
 
-                        "#547C69",
+                    borderRadius: 5,
 
-                        "#A1B5A4"
+                    barPercentage: 0.90,
 
-                    ],
+                    categoryPercentage: 1.00,
 
-                    borderRadius: 6,
-
-                    maxBarThickness: 35
-
+                    maxBarThickness: 14
                 }]
 
             },
