@@ -1,0 +1,944 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+        Ancient Chinese Painting Aesthetics Classification
+        | Nanjing Forestry University
+    </title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom stylesheet -->
+    <link
+        href="{{ url_for('static', filename='css/style.css') }}"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     UNIVERSITY NAVIGATION
+================================================== -->
+
+<nav class="navbar app-navbar">
+
+    <div class="container">
+
+        <a href="/" class="university-lockup">
+
+            <img
+                src="{{ url_for('static', filename='images/nfu-emblem.png') }}"
+                class="university-emblem"
+                alt="Nanjing Forestry University emblem"
+            >
+
+            <img
+                src="{{ url_for('static', filename='images/nfu-wordmark.png') }}"
+                class="university-wordmark"
+                alt="南京林业大学 Nanjing Forestry University"
+            >
+
+        </a>
+
+
+        <!-- Chinese painting identity -->
+
+        <div class="art-brand">
+
+            <div class="art-mark">
+
+                <svg
+                    viewBox="0 0 64 64"
+                    xmlns="http://www.w3.org/2000/svg"
+                    role="img"
+                    aria-label="Chinese ink painting emblem"
+                >
+
+                    <circle
+                        cx="32"
+                        cy="32"
+                        r="29"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                    />
+
+                    <!-- Mountain outlines -->
+
+                    <path
+                        d="M10 42 L23 25 L30 34 L40 18 L55 42"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                    <!-- Water strokes -->
+
+                    <path
+                        d="M12 47 Q24 43 34 47 T53 47"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+
+                    <path
+                        d="M17 51 Q30 48 44 51"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                    />
+
+                    <!-- Brush stroke -->
+
+                    <path
+                        d="M46 12 L34 32"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                    />
+
+                    <path
+                        d="M44 10 L49 13 L46 17 L42 14 Z"
+                        fill="currentColor"
+                    />
+
+                </svg>
+
+            </div>
+
+
+            <div class="art-brand-text">
+
+                <strong>INK & BRUSH</strong>
+
+                <small>Chinese Painting Aesthetics</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<main class="container py-5">
+
+
+<!-- ==================================================
+     PROJECT TITLE
+================================================== -->
+
+<section class="hero-section mb-5">
+
+    <h1>
+        Ancient Chinese Painting
+        Aesthetics Classification
+    </h1>
+
+</section>
+
+
+
+{% if error %}
+
+<div class="alert alert-danger" role="alert">
+
+    <i class="bi bi-exclamation-circle me-2"></i>
+
+    {{ error }}
+
+</div>
+
+{% endif %}
+
+
+
+<!-- ==================================================
+     MAIN APPLICATION
+================================================== -->
+
+<div class="row g-4">
+
+
+    <!-- ==============================================
+         LEFT PANEL: IMAGE UPLOAD
+    =============================================== -->
+
+    <div class="col-lg-5">
+
+        <section class="panel-card h-100">
+
+            <div class="section-heading">
+
+                <span class="section-number">01</span>
+
+                <div>
+
+                    <h4>Analyze Artwork</h4>
+
+                    <p>
+                        Upload a painting for aesthetic classification.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+                id="predictionForm"
+            >
+
+
+                <!-- MODEL SELECTION -->
+
+                <label
+                    for="model"
+                    class="form-label fw-semibold"
+                >
+                    Select Classifier
+                </label>
+
+
+                <select
+                    class="form-select model-select mb-4"
+                    name="model"
+                    id="model"
+                >
+
+                    {% for key, label in model_labels.items() %}
+
+                    <option
+                        value="{{ key }}"
+                        {% if selected_model == key %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+
+                <!-- IMAGE UPLOAD -->
+
+                <label
+                    for="painting"
+                    class="form-label fw-semibold"
+                >
+                    Upload Painting
+                </label>
+
+
+                <div
+                    class="upload-area"
+                    id="dropArea"
+                >
+
+                    <i class="bi bi-cloud-arrow-up upload-icon"></i>
+
+                    <h5>Drop your artwork here</h5>
+
+                    <p>
+                        or click to browse your computer
+                    </p>
+
+                    <span class="file-requirements">
+
+                        JPG, JPEG or PNG · Maximum 12 MB
+
+                    </span>
+
+
+                    <input
+                        type="file"
+                        id="painting"
+                        name="painting"
+                        accept=".jpg,.jpeg,.png"
+                        hidden
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- SELECTED FILE -->
+
+                <div
+                    id="selectedFile"
+                    class="selected-file d-none"
+                >
+
+                    <i class="bi bi-image"></i>
+
+                    <span id="fileName"></span>
+
+                    <button
+                        type="button"
+                        id="removeFile"
+                        class="btn btn-sm"
+                        aria-label="Remove selected image"
+                    >
+
+                        <i class="bi bi-x-lg"></i>
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="btn analyze-button w-100 mt-4"
+                    id="analyzeButton"
+                >
+
+                    <i class="bi bi-stars me-2"></i>
+
+                    Analyze Painting
+
+                </button>
+
+
+                <div class="text-center mt-3">
+
+                    <small class="text-muted">
+
+                        <i class="bi bi-cpu me-1"></i>
+
+                        CPU-based machine learning inference
+
+                    </small>
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- ==============================================
+         RIGHT PANEL: RESULTS
+    =============================================== -->
+
+    <div class="col-lg-7">
+
+        <section class="panel-card h-100">
+
+
+            <div class="section-heading">
+
+                <span class="section-number">02</span>
+
+                <div>
+
+                    <h4>Classification Results</h4>
+
+                    <p>
+                        Model prediction and aesthetic analysis.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 CASE A: INPUT REJECTED
+            ======================================= -->
+
+            {% if rejection %}
+
+
+            <div class="rejection-layout">
+
+
+                {% if image_preview %}
+
+                <div class="rejection-preview">
+
+                    <img
+                        src="{{ image_preview }}"
+                        alt="Uploaded unsupported image"
+                        class="painting-preview"
+                    >
+
+                </div>
+
+                {% endif %}
+
+
+                <div class="rejection-content">
+
+                    <div class="rejection-icon">
+
+                        <i class="bi bi-shield-exclamation"></i>
+
+                    </div>
+
+
+                    <span class="result-label">
+                        INPUT SCREENING
+                    </span>
+
+
+                    <h3>
+                        {{ rejection.title }}
+                    </h3>
+
+
+                    <p>
+                        {{ rejection.message }}
+                    </p>
+
+
+                    <div class="rejection-metrics">
+
+                        <div>
+
+                            <small>Nearest reference distance</small>
+
+                            <strong>
+                                {{ "%.4f"|format(rejection.distance) }}
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small>Reference threshold</small>
+
+                            <strong>
+                                {{ "%.4f"|format(rejection.threshold) }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="rejection-notice mt-3">
+
+                        <i class="bi bi-info-circle me-2"></i>
+
+                        No aesthetic category was assigned.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 CASE B: ACCEPTED CLASSIFICATION
+            ======================================= -->
+
+            {% elif result %}
+
+
+            <div class="result-layout">
+
+
+                <!-- UPLOADED IMAGE -->
+
+                <div class="preview-container">
+
+                    <img
+                        src="{{ image_preview }}"
+                        class="painting-preview"
+                        alt="Uploaded Chinese painting"
+                    >
+
+                </div>
+
+
+
+                <!-- PREDICTION -->
+
+                <div class="prediction-summary">
+
+
+                    <span class="result-label">
+                        PREDICTED AESTHETIC
+                    </span>
+
+
+                    <h2>
+                        {{ result.predicted_class }}
+                    </h2>
+
+
+                    <h4 class="chinese-name">
+
+                        {{ result.chinese_class }}
+
+                    </h4>
+
+
+                    <p class="model-name">
+
+                        {{ result.model_label }}
+
+                    </p>
+
+
+
+                    {% if result.confidence is not none %}
+
+
+                    <div class="confidence-card">
+
+                        <span>
+                            Top-class model probability
+                        </span>
+
+                        <strong>
+
+                            {{ "%.2f"|format(result.confidence * 100) }}%
+
+                        </strong>
+
+                    </div>
+
+
+                    {% else %}
+
+
+                    <div class="confidence-card">
+
+                        <span>
+                            Probability estimates unavailable
+                            for this SVM configuration.
+                        </span>
+
+                    </div>
+
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PROBABILITY DISTRIBUTION -->
+
+            {% if result.class_probabilities %}
+
+
+            <div class="probability-section mt-4">
+
+                <h5>Class Probability Distribution</h5>
+
+                <div class="chart-container">
+
+                    <canvas id="probabilityChart"></canvas>
+
+                </div>
+
+
+
+                <div class="probability-list mt-3">
+
+
+                    {% for item in result.class_probabilities %}
+
+
+                    <div class="probability-item">
+
+
+                        <div class="d-flex justify-content-between">
+
+                            <span>
+
+                                {{ item.name }}
+
+                                <small>
+                                    {{ item.chinese }}
+                                </small>
+
+                            </span>
+
+
+                            <strong>
+
+                                {{ "%.2f"|format(item.value) }}%
+
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="progress">
+
+                            <div
+                                class="progress-bar"
+                                role="progressbar"
+                                style="width: {{ item.value }}%"
+                                aria-valuenow="{{ item.value }}"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                            ></div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+            </div>
+
+
+            {% endif %}
+
+
+
+            <!-- RESULT METADATA -->
+
+            <div class="result-metadata mt-4">
+
+
+                <div>
+
+                    <small>Feature dimensions</small>
+
+                    <strong>
+                        {{ result.feature_count }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>Prediction time</small>
+
+                    <strong>
+
+                        {{ "%.2f"|format(result.prediction_time_ms) }} ms
+
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>Total processing</small>
+
+                    <strong>
+
+                        {{ "%.2f"|format(result.total_time_ms) }} ms
+
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- SCREENING STATUS -->
+
+            <div class="screening-passed mt-3">
+
+                <i class="bi bi-shield-check me-2"></i>
+
+                Input screening passed.
+
+                <small class="d-block mt-1">
+
+                    Image falls within the reference feature distribution.
+
+                </small>
+
+            </div>
+
+
+
+            <!-- SAVED IMAGE -->
+
+            <div class="saved-notice mt-3">
+
+                <i class="bi bi-check-circle-fill me-2"></i>
+
+                Painting saved successfully.
+
+
+                <small class="d-block mt-1">
+
+                    {{ saved_path }}
+
+                </small>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 CASE C: NO IMAGE UPLOADED
+            ======================================= -->
+
+            {% else %}
+
+
+            <div class="empty-results">
+
+
+                <div class="empty-icon">
+
+                    <i class="bi bi-image"></i>
+
+                </div>
+
+
+                <h5>Waiting for Your Artwork</h5>
+
+
+                <p>
+
+                    Upload a Chinese painting and select a classifier
+                    to view the aesthetic prediction.
+
+                </p>
+
+
+            </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     FIVE AESTHETIC CATEGORIES
+================================================== -->
+
+<section class="categories-section mt-5">
+
+
+    <div class="section-heading">
+
+        <span class="section-number">03</span>
+
+        <div>
+
+            <h4>Five Aesthetic Categories</h4>
+
+            <p>
+                The classification system recognizes five
+                artistic expressions.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="row g-3">
+
+
+        {% set categories = [
+
+            (
+                'Majestic',
+                '气势美',
+                'Grandeur and powerful composition',
+                'bi-mountain'
+            ),
+
+            (
+                'Tranquil',
+                '清幽美',
+                'Peaceful and serene atmosphere',
+                'bi-water'
+            ),
+
+            (
+                'Vibrant',
+                '生机美',
+                'Energy and expressive vitality',
+                'bi-flower1'
+            ),
+
+            (
+                'Elegant',
+                '清雅美',
+                'Refinement and graceful expression',
+                'bi-feather'
+            ),
+
+            (
+                'Desolate',
+                '荒寒美',
+                'Solitude and austere atmosphere',
+                'bi-cloud-fog'
+            )
+
+        ] %}
+
+
+        {% for name, chinese, description, icon in categories %}
+
+
+        <div class="col-6 col-md">
+
+            <div class="category-card">
+
+                <i class="bi {{ icon }}"></i>
+
+
+                <h6>{{ name }}</h6>
+
+
+                <strong>{{ chinese }}</strong>
+
+
+                <p>{{ description }}</p>
+
+            </div>
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     UNIVERSITY FOOTER
+================================================== -->
+
+<footer class="app-footer mt-5">
+
+
+    <div class="footer-university">
+
+        <strong>
+            南京林业大学 · Nanjing Forestry University
+        </strong>
+
+        <span>
+            College of Information Science & Technology
+            and Artificial Intelligence
+        </span>
+
+        <small>
+            Ancient Chinese Painting Aesthetics Classification
+        </small>
+
+    </div>
+
+
+</footer>
+
+
+</main>
+
+
+
+<!-- ==================================================
+     JAVASCRIPT LIBRARIES
+================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js">
+</script>
+
+
+<!-- Application JavaScript -->
+
+<script
+    src="{{ url_for('static', filename='js/app.js') }}">
+</script>
+
+
+
+<!-- Pass prediction probabilities to Chart.js -->
+
+{% if result and result.class_probabilities %}
+
+<script>
+
+    window.paintingProbabilities = {{ result.class_probabilities | tojson }};
+
+</script>
+
+{% endif %}
+
+
+</body>
+
+</html>
