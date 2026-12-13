@@ -103,7 +103,7 @@ The project uses version-pinned dependencies, centralized YAML configuration, fi
 
 - Course: Digital Image Processing
 - Program: Computer Science and Technology
-- University: Nanjing Forestry University
+- 
 
 ## Project Status
 
